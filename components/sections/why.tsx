@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Appear, Rise } from "../ui/text";
 import type { Dict } from "@/lib/i18n";
+import { playNote } from "@/lib/sound";
 
 /** Seven promises, read one at a time: the one in the middle of the screen lights up. */
 export function Why({ t }: { t: Dict["why"] }) {
@@ -20,6 +21,9 @@ export function Why({ t }: { t: Dict["why"] }) {
     items.forEach((el) => io.observe(el));
     return () => io.disconnect();
   }, []);
+
+  // Each promise lighting up plays the next note.
+  useEffect(() => playNote(lit), [lit]);
 
   return (
     <section id="why" className="relative py-28 sm:py-40">

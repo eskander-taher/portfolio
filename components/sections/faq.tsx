@@ -1,5 +1,6 @@
 import { Appear, Heading } from "../ui/text";
 import type { Dict } from "@/lib/i18n";
+import { playFold } from "@/lib/sound";
 
 /** Questions with native <details>, so every answer is in the HTML for search and AI. */
 export function Faq({ t }: { t: Dict["faq"] }) {
@@ -12,8 +13,8 @@ export function Faq({ t }: { t: Dict["faq"] }) {
         <div className="border-t border-white/10">
           {t.items.map((f, i) => (
             <Appear key={f.q} delay={i * 0.04}>
-              <details className="group border-b border-white/10" open={i === 0}>
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-7 [&::-webkit-details-marker]:hidden">
+              <details className="group border-b border-white/10" open={i === 0} onToggle={(e) => playFold(e.currentTarget.open)}>
+                <summary data-sound className="flex cursor-pointer list-none items-center justify-between gap-6 py-7 [&::-webkit-details-marker]:hidden">
                   <h3 className="text-xl font-medium transition-colors group-open:text-lime sm:text-2xl">{f.q}</h3>
                   <span
                     aria-hidden="true"

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
 import { goTo, lockScroll } from "./ui/smooth";
 import { SoundToggle } from "./ui/sound";
+import { playClose, playOpen } from "@/lib/sound";
 import { langName, langPath, langShort, languages, type Dict, type Lang } from "@/lib/i18n";
 import { site, telegramLink } from "@/lib/site";
 
@@ -103,8 +104,12 @@ export function Header({
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  const wasOpen = useRef(false);
   useEffect(() => {
     lockScroll(open);
+    if (open) playOpen();
+    else if (wasOpen.current) playClose();
+    wasOpen.current = open;
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", onKey);

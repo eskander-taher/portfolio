@@ -66,12 +66,15 @@ export function Appear({
   y = 30,
   className,
   as = "div",
+  onEnter,
 }: {
   children: React.ReactNode;
   delay?: number;
   y?: number;
   className?: string;
   as?: "div" | "li" | "p" | "span";
+  /** Runs the first time it scrolls into view. */
+  onEnter?: () => void;
 }) {
   const reduce = useReducedMotion();
   const Tag = motion[as];
@@ -82,6 +85,7 @@ export function Appear({
       whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
       viewport={{ once: true, margin: "0px 0px -6% 0px" }}
       transition={{ duration: 0.9, delay, ease: EASE }}
+      onViewportEnter={onEnter}
     >
       {children}
     </Tag>

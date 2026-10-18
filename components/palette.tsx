@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { playClose, playOpen, toggleSound } from "@/lib/sound";
+import { playClose, playOpen, playType, toggleSound } from "@/lib/sound";
 import { AnimatePresence, motion } from "motion/react";
 import { goTo, lockScroll } from "./ui/smooth";
 import type { NavItem } from "./header";
@@ -122,14 +122,17 @@ export function Palette({
                 onChange={(e) => {
                   setQ(e.target.value);
                   setSel(0);
+                  playType();
                 }}
                 onKeyDown={(e) => {
                   if (e.key === "ArrowDown") {
                     e.preventDefault();
                     setSel((s) => Math.min(s + 1, list.length - 1));
+                    playType();
                   } else if (e.key === "ArrowUp") {
                     e.preventDefault();
                     setSel((s) => Math.max(s - 1, 0));
+                    playType();
                   } else if (e.key === "Enter") run(list[sel]);
                   else if (e.key === "Escape") setOpen(false);
                 }}

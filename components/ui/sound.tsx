@@ -3,11 +3,13 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import {
+  scene,
   hasSoundChoice,
   initSound,
   isSoundOn,
   playClick,
   playHover,
+  playStrike,
   subscribeSound,
   toggleSound,
   trackPointer,
@@ -35,7 +37,10 @@ export function SoundFx() {
     };
     const onClick = (e: MouseEvent) => {
       const hot = (e.target as Element | null)?.closest(HOT);
-      if (hot && !hot.closest("[data-sound-toggle]")) playClick(x01(e), hot.matches(".btn-lime"));
+      // Elements with their own sound (data-sound) don't also tap.
+      if (hot && !hot.closest("[data-sound]")) playClick(x01(e), hot.matches(".btn-lime"));
+      // A click on the shape of dots strikes its instrument.
+      else if (!hot && scene.touch > 0.15) playStrike();
     };
     window.addEventListener("pointermove", onMove, { passive: true });
     window.addEventListener("pointerover", onOver, { passive: true });
@@ -71,6 +76,7 @@ export function SoundToggle({ label, hint, ready }: { label: string; hint: strin
     <div className="relative">
       <button
         type="button"
+        data-sound
         data-sound-toggle
         onClick={() => {
           setTip(false);
@@ -98,7 +104,7 @@ export function SoundToggle({ label, hint, ready }: { label: string; hint: strin
         {tip && (
           <motion.button
             type="button"
-            data-sound-toggle
+            data-sound
             onClick={() => {
               setTip(false);
               toggleSound();

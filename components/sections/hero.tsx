@@ -5,6 +5,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { goTo } from "../ui/smooth";
 import { Rise } from "../ui/text";
 import type { Dict, Lang } from "@/lib/i18n";
+import { playNote, playType } from "@/lib/sound";
 import { site } from "@/lib/site";
 
 const EASE = [0.2, 1, 0.3, 1] as const;
@@ -23,8 +24,10 @@ function Roles({ roles }: { roles: string[] }) {
       const word = roles[i];
       n += dir;
       setText(word.slice(0, n));
+      if (dir > 0) playType();
       let wait = dir > 0 ? 55 : 28;
       if (n === word.length) {
+        playNote(i);
         dir = -1;
         wait = 1700;
       } else if (n === 0) {

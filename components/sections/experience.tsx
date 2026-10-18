@@ -6,6 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { Appear, Heading } from "../ui/text";
 import type { Dict } from "@/lib/i18n";
+import { playNote } from "@/lib/sound";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -81,7 +82,7 @@ export function Experience({ t }: { t: Dict["experience"] }) {
             className="absolute start-[7px] top-2 bottom-2 w-px origin-top bg-lime shadow-[0_0_12px_var(--color-lime)]"
           />
           {t.jobs.map((j, i) => (
-            <Appear as="li" key={j.company} className="relative ps-12 pb-16 last:pb-0">
+            <Appear as="li" key={j.company} className="relative ps-12 pb-16 last:pb-0" onEnter={() => playNote(i)}>
               <span
                 aria-hidden="true"
                 className={`absolute start-0 top-1.5 grid size-[15px] place-items-center rounded-full border ${i === 0 ? "border-lime bg-lime" : "border-white/30 bg-ink-900"}`}

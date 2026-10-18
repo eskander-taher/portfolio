@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { buildShapes, glyph, rng, type Shape } from "./shapes";
+import { scene as score } from "@/lib/sound";
 
 /** How the world looks for one section: its shape and where it sits. */
 type Pose = {
@@ -261,6 +262,38 @@ export function Universe({ glyphText }: { glyphText: string }) {
       world.burst *= 0.94;
       u.uPointer.value.set(pointer.x, pointer.y, 0);
       u.uPush.value += (pointer.on - u.uPush.value) * 0.06;
+
+      // For the score: how much of the shape is under the pointer. A sample of the
+      // points, placed as the shader places them and seen through the camera, counted
+      // near the pointer.
+      score.shape = pose.shape;
+      score.touchX = pointer.nx;
+      score.touchY = pointer.ny;
+      if (pointer.on) {
+        const cy = Math.cos(spin + u.uTiltY.value);
+        const sy = Math.sin(spin + u.uTiltY.value);
+        const cx = Math.cos(u.uTiltX.value);
+        const sx = Math.sin(u.uTiltX.value);
+        const t = now / 1000;
+        const camZ = camera.position.z;
+        let near = 0;
+        for (let i = 0; i < N * 3; i += 18) {
+          const px = pos[i];
+          const pz = pos[i + 2];
+          let py = pos[i + 1];
+          if (cur.wave > 0.01)
+            py += (Math.sin(px * 2.2 + t * 0.9) * 0.12 + Math.sin(pz * 3.1 - t * 1.2) * 0.09 + Math.sin((px + pz) * 1.3 + t * 0.5) * 0.14) * cur.wave;
+          const x1 = cy * px + sy * pz;
+          const z1 = -sy * px + cy * pz;
+          const y2 = cx * py - sx * z1;
+          const z2 = sx * py + cx * z1;
+          const k = camZ / (camZ - z2 * cur.scale);
+          const dx = (x1 * cur.scale + cur.x) * k - pointer.x;
+          const dy = (y2 * cur.scale + cur.y) * k - pointer.y;
+          if (dx * dx + dy * dy < 0.03) near++;
+        }
+        score.touch = Math.min(near / (small ? 8 : 18), 1);
+      } else score.touch = 0;
       const age = rippleStart < 0 ? -1 : (now - rippleStart) / 1000;
       if (age > 2.5) rippleStart = -1;
       u.uRipple.value = rippleStart < 0 ? -1 : age;
