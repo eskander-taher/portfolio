@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { playClose, playOpen, toggleSound } from "@/lib/sound";
 import { AnimatePresence, motion } from "motion/react";
 import { goTo, lockScroll } from "./ui/smooth";
 import type { NavItem } from "./header";
@@ -48,9 +49,13 @@ export function Palette({
     return () => window.removeEventListener("keydown", onKey);
   }, [open, setOpen]);
 
+  const wasOpen = useRef(false);
   useEffect(() => {
     lockScroll(open);
     if (open) requestAnimationFrame(() => input.current?.focus());
+    if (open) playOpen();
+    else if (wasOpen.current) playClose();
+    wasOpen.current = open;
   }, [open]);
 
   const commands = useMemo<Command[]>(() => {
@@ -68,6 +73,7 @@ export function Palette({
       { id: "wa", group: p.actions, label: p.whatsapp, hint: site.phone, run: ext(whatsappLink()) },
       { id: "cv", group: p.actions, label: p.cv, hint: "PDF", run: ext(site.cv) },
       { id: "gh", group: p.actions, label: p.github, hint: "eskander-taher", run: ext(site.socials.github) },
+      { id: "sound", group: p.actions, label: t.ui.sound, hint: "♪", run: toggleSound },
       ...languages
         .filter((l) => l !== lang)
         .map((l) => ({

@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import Lenis from "lenis";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { scene } from "@/lib/sound";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -30,7 +31,10 @@ export function Smooth() {
     void document.fonts.ready.then(() => ScrollTrigger.refresh());
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     lenis = new Lenis({ lerp: 0.085 });
-    lenis.on("scroll", ScrollTrigger.update);
+    lenis.on("scroll", (l: Lenis) => {
+      ScrollTrigger.update();
+      scene.velocity = l.velocity;
+    });
     const tick = (time: number) => lenis?.raf(time * 1000);
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);

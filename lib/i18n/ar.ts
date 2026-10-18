@@ -35,6 +35,8 @@ export const ar: Dict = {
     scroll: "مرّر",
     visit: "زيارة الموقع",
     skip: "إلى المحتوى",
+    sound: "الصوت",
+    soundHint: "التجربة أجمل مع الصوت",
   },
   boot: [
     "init eskander-taher.dev",

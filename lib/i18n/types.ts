@@ -47,6 +47,8 @@ export type Dict = {
     scroll: string;
     visit: string;
     skip: string;
+    sound: string;
+    soundHint: string;
   };
   boot: string[];
   hero: {

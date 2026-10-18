@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { Appear, Heading } from "../ui/text";
 import { trackGlow } from "../ui/cursor";
 import { skillGroups } from "@/lib/skills";
+import { playArp } from "@/lib/sound";
 import type { Dict } from "@/lib/i18n";
 
 /** Four segments, lit up to the level, filling one after another when first seen. */
@@ -46,7 +47,12 @@ export function Skills({ t }: { t: Dict["skills"] }) {
         <ul className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {skillGroups.map((g, i) => (
             <Appear as="li" key={g.id} delay={(i % 3) * 0.08}>
-              <div onPointerMove={trackGlow} className="glow-edge panel h-full p-7 sm:p-8">
+              <motion.div
+                onPointerMove={trackGlow}
+                onViewportEnter={() => playArp((i % 3) * 0.12)}
+                viewport={{ once: true }}
+                className="glow-edge panel h-full p-7 sm:p-8"
+              >
                 <div className="flex items-center justify-between">
                   <h3 className="text-xl font-semibold">{t.groups[g.id]}</h3>
                   <span className="font-mono text-[11px] text-white/30">{String(i + 1).padStart(2, "0")}</span>
@@ -59,7 +65,7 @@ export function Skills({ t }: { t: Dict["skills"] }) {
                     </li>
                   ))}
                 </ul>
-              </div>
+              </motion.div>
             </Appear>
           ))}
         </ul>

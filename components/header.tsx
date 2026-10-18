@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
 import { goTo, lockScroll } from "./ui/smooth";
+import { SoundToggle } from "./ui/sound";
 import { langName, langPath, langShort, languages, type Dict, type Lang } from "@/lib/i18n";
 import { site, telegramLink } from "@/lib/site";
 
@@ -70,12 +71,15 @@ export function Header({
   lang,
   items,
   active,
+  ready,
   onPalette,
 }: {
   t: Dict;
   lang: Lang;
   items: NavItem[];
   active: string;
+  /** The boot screen is gone: the sound hint may show. */
+  ready: boolean;
   onPalette: () => void;
 }) {
   const [top, setTop] = useState(true);
@@ -185,6 +189,7 @@ export function Header({
           </nav>
 
           <div className="flex items-center gap-2">
+            <SoundToggle label={t.ui.sound} hint={t.ui.soundHint} ready={ready} />
             <button
               type="button"
               onClick={onPalette}

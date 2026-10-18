@@ -1,11 +1,12 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { Appear, Rise } from "../ui/text";
 import type { Dict } from "@/lib/i18n";
+import { playStep } from "@/lib/sound";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -108,6 +109,13 @@ export function Lab({ t }: { t: Dict["lab"] }) {
   CODE.forEach((l, i) => {
     if (at > i) step = l.step;
   });
+  // Each step forward plays the next note of the line.
+  const heard = useRef(-1);
+  useEffect(() => {
+    if (step > heard.current) playStep(step);
+    heard.current = step;
+  }, [step]);
+
   const s3 = CODE.findIndex((l) => l.step === 3);
   const s4 = CODE.findIndex((l) => l.step === 4);
   const reply = Math.min(Math.max((at - s3) / (s4 - s3), 0), 1);

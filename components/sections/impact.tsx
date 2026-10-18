@@ -5,6 +5,7 @@ import { animate, useInView, useReducedMotion } from "motion/react";
 import { Appear, Heading } from "../ui/text";
 import { trackGlow } from "../ui/cursor";
 import type { Dict } from "@/lib/i18n";
+import { playCount } from "@/lib/sound";
 
 /** Counts up from zero the first time it is seen. */
 function Count({ to }: { to: number }) {
@@ -14,6 +15,7 @@ function Count({ to }: { to: number }) {
   const [v, setV] = useState(reduce ? to : 0);
   useEffect(() => {
     if (!seen || reduce) return;
+    playCount();
     const c = animate(0, to, { duration: 2.2, ease: [0.16, 1, 0.3, 1], onUpdate: (n) => setV(Math.round(n)) });
     return () => c.stop();
   }, [seen, to, reduce]);

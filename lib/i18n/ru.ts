@@ -35,6 +35,8 @@ export const ru: Dict = {
     scroll: "Листайте",
     visit: "Открыть сайт",
     skip: "К содержимому",
+    sound: "Звук",
+    soundHint: "Со звуком лучше — включите",
   },
   boot: [
     "init eskander-taher.dev",

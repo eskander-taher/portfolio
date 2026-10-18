@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Universe, world } from "./world/universe";
 import { Smooth, lockScroll } from "./ui/smooth";
 import { Cursor } from "./ui/cursor";
+import { SoundFx } from "./ui/sound";
 import { Boot } from "./boot";
 import { Header, type NavItem } from "./header";
 import { Palette } from "./palette";
@@ -26,6 +27,7 @@ import { Contact } from "./sections/contact";
 import { Footer } from "./sections/footer";
 import type { Dict, Lang } from "@/lib/i18n";
 import { site } from "@/lib/site";
+import { playLaunch, playSuccess, setScoreSection } from "@/lib/sound";
 
 // Every section the world reacts to, in page order.
 const WORLD_IDS = ["top", "services", "work", "ventures", "impact", "lab", "skills", "experience", "writing", "why", "process", "interlude", "faq", "contact"];
@@ -68,6 +70,7 @@ export function Site({ lang, t, images }: { lang: Lang; t: Dict; images: Record<
 
   useEffect(() => {
     world.pose = active;
+    setScoreSection(active);
   }, [active]);
   useEffect(() => {
     world.rtl = lang === "ar";
@@ -77,6 +80,7 @@ export function Site({ lang, t, images }: { lang: Lang; t: Dict; images: Record<
   }, [ready]);
   useEffect(() => {
     if (!toast) return;
+    playSuccess();
     const id = window.setTimeout(() => setToast(""), 2600);
     return () => window.clearTimeout(id);
   }, [toast]);
@@ -89,6 +93,12 @@ export function Site({ lang, t, images }: { lang: Lang; t: Dict; images: Record<
       "color:#c8ff3d",
       site.email,
     );
+  }, []);
+
+  // The curtain lifts on the boot screen: the score blooms with it.
+  const onBooted = useCallback(() => {
+    setBooted(true);
+    playLaunch();
   }, []);
 
   const copyEmail = useCallback(async () => {
@@ -108,8 +118,9 @@ export function Site({ lang, t, images }: { lang: Lang; t: Dict; images: Record<
       <Smooth />
       <Universe glyphText="ET" />
       <Cursor />
-      {!booted && !reduce && <Boot lines={t.boot} onDone={() => setBooted(true)} />}
-      <Header t={t} lang={lang} items={items} active={active} onPalette={() => setPalette(true)} />
+      <SoundFx />
+      {!booted && !reduce && <Boot lines={t.boot} onDone={onBooted} />}
+      <Header t={t} lang={lang} items={items} active={active} ready={ready} onPalette={() => setPalette(true)} />
       <Palette t={t} lang={lang} items={items} open={palette} setOpen={setPalette} onCopy={copyEmail} />
 
       <main>
