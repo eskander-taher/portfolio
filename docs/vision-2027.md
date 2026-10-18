@@ -40,8 +40,8 @@ Linked plans that already exist (don't duplicate them, follow them):
 | Minutes answered by AI | internal test calls | 800k+ | Ventures, impact |
 | Voice turn p50 | ~0.2 s measured on an older build | 200 ms on the latest build, measured | Impact |
 | ToneTech team | you alone | 4 hired | Ventures, experience |
-| Studio team | you alone | 6 people | Ventures |
-| Studio clients | ~12 (most past clients count) | 12 | Ventures |
+| Etleq team | you + co-founder (team beyond the founders) | 6 people | Ventures |
+| Etleq SaaS products launched | 0 (site being built, Oct 2026) | 24 | Ventures |
 | Government tenders won | 0 | 1 | Ventures, experience |
 | Servio businesses live | 0 (Auton Pro only) | 3 | Ventures, work |
 | Servio jobs dispatched | 0 | 40k+ | Ventures |
@@ -114,16 +114,18 @@ Each quarter has a **gate**: the one result that proves the quarter worked.
 - [ ] Team of four hired: engineer, Arabic QA, customer success, sales (the order is in `BUSINESS-OS.md`).
 - [ ] Pre-seed round from angels closed.
 
-### Taher Studio: products for SMEs and government
-- [ ] Company registered (country decided: D2/D3 in `decisions.md`).
-- [ ] Name, brand and a site page for the studio.
+### Etleq: SaaS launch studio (co-founder, `D:\etleq`)
+- [ ] etleq.com live: every stage of `docs/etleq-site-brief.md` accepted by both founders.
+- [ ] **Etleq Core** built: the shared codebase with Arabic, mada payments and ZATCA-ready invoicing. Done when: a client product launches from it.
+- [ ] First Launch 30 client live in 30 working days, on time. Then 24 launches by October 2027 (about two a month).
+- [ ] Care plans: hosting, backups and monthly changes sold to most launched clients.
 - [ ] **The methodology** written so someone else can follow it: start from `D:\studio`. Done when: a hire ships a feature by following it, without asking you.
 - [ ] **Kickoff kit** (studio-kit): auth, billing, admin, CI and docs running in one day. Done when: a new project starts from it in under a day.
 - [ ] 12 clients with written references (ask past clients now; references take months).
 - [ ] Tender pack: company profile, CVs, references, a quality and security policy, SLA template, sample handover.
 - [ ] Register on government procurement portals (Etimad in KSA; the UAE equivalents).
 - [ ] **First government tender won.** Done when: a signed contract.
-- [ ] Team of 6 across studio and ToneTech.
+- [ ] Etleq team of 6 across engineering and delivery.
 - [ ] Two engineers mentored from junior to independent.
 
 ### Auton Pro (client, `D:\autonpro`)
@@ -223,7 +225,7 @@ in production, a public repo, a post or a certificate. Levels: 1 Working,
 - [ ] Anthropic course: Building with the Claude API.
 - [ ] TORFL-2 / ТРКИ-2, Russian B2 (Q3 2027).
 - [ ] IELTS Academic 7.5 (useful for Gulf tenders and visas).
-- [ ] RUDN M.Sc. finished in 2026; the site says the thesis was on the unit economics of AI services. Check the real topic and fix the claim if it differs.
+- [ ] **NUST MISIS M.Sc. Data Science** defended and graduated (the thesis is in `D:\study\misis\thesis`). Done when: the diploma; then change "Now" to the year on `main`.
 
 ---
 

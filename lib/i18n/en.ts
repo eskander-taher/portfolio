@@ -41,14 +41,14 @@ export const en: Dict = {
     "load 6 years of production code",
     "mount 30+ live products",
     "route 800k minutes of AI calls",
-    "start ToneTech, Taher Studio, Servio",
+    "start ToneTech, Etleq, Servio",
     "ready",
   ],
   hero: {
     kicker: "Founder · Principal engineer · AI",
     first: "Eskander",
     last: "Taher",
-    roles: ["Founder of ToneTech", "Principal full-stack engineer", "AI engineer", "Systems architect", "Tech lead"],
+    roles: ["Founder of ToneTech", "Co-founder of Etleq", "Head of Technology", "Principal full-stack engineer", "AI engineer"],
     title: "I build AI products *that run businesses.*",
     lead: "AI agents that answer the phone and close the booking, platforms that run whole companies, and the teams and systems behind them — designed, built, launched and grown, from the first database table to the first million minutes.",
     ctaPrimary: "Start a project",
@@ -149,7 +149,7 @@ export const en: Dict = {
       {
         title: "Enterprise & government delivery",
         summary:
-          "Through Taher Studio: projects for large companies and the public sector, delivered with the documents, compliance and team a tender asks for.",
+          "Through Etleq: projects for large companies and the public sector, delivered with the documents, compliance and team a tender asks for.",
         points: [
           "Tender proposals and technical responses",
           "ZATCA e-invoicing, PDPL, data residency",
@@ -249,7 +249,6 @@ export const en: Dict = {
     more: [
       "Al-Ziyadi Med",
       "Amal Al Khair",
-      "Etleq",
       "Masar Trading",
       "Aseeltex Travel",
       "Sharraf Travel",
@@ -284,17 +283,18 @@ export const en: Dict = {
           "Gross margin above 70% per minute",
         ],
       },
-      studio: {
-        kind: "Product studio · platforms for SMEs and government",
-        role: "Founder & principal engineer",
+      etleq: {
+        kind: "SaaS launch studio · Saudi Arabia and the UAE",
+        role: "Co-founder",
         status: "Tender-ready",
         summary:
-          "The studio that builds client products — with every rule, pattern and lesson from the last project ready for the next one, so a new platform starts from week three, not week zero.",
-        stats: ["people", "clients served", "government tender won"],
+          "Gulf business owners get their own software product without hiring a tech team: Etleq builds it on Etleq Core and takes it live in 30 days at a fixed price — Arabic, mada payments and ZATCA invoicing built in. Every lesson from the last launch is ready for the next one.",
+        stats: ["SaaS products launched", "days from signed scope to launch", "government tender won"],
         points: [
-          "A methodology anyone on the team can follow",
-          "Kickoff kit: auth, billing, admin, CI in a day",
-          "Documents, references and compliance for tenders",
+          "Etleq Core: one codebase behind every launch",
+          "Live in 30 days, or 10% back for each late week",
+          "Tender pack: references, compliance, SLA",
+          "A team of six across engineering and delivery",
         ],
       },
       servio: {
@@ -303,7 +303,7 @@ export const en: Dict = {
         status: "Live",
         summary:
           "Born from Auton Pro: the booking, dispatch, payments and apps that every service business needs, on its own brand — car care, AC repair, cleaning.",
-        stats: ["businesses live", "jobs dispatched", "to launch a new brand"],
+        stats: ["businesses live", "jobs dispatched", "weeks to launch a new brand"],
         points: ["One codebase, many brands", "Per-business pricing and rules", "Marketplace mode when a client needs it"],
       },
       twoclocks: {
@@ -436,24 +436,24 @@ export const en: Dict = {
       },
       {
         period: "2026 — now",
-        company: "Taher Studio",
-        role: "Founder & principal engineer",
+        company: "Etleq",
+        role: "Co-founder",
         points: [
-          "Tech lead of Auton Pro through launch: 4 apps, ZATCA, Odoo, on call",
-          "Turned every project lesson into a methodology the team follows",
+          "Co-founded a SaaS launch studio for Saudi Arabia and the UAE: live in 30 days at a fixed price",
+          "Built Etleq Core: Arabic, mada payments and ZATCA invoicing in every launch",
           "Won the studio’s first government tender",
           "Mentor two engineers from junior to independent",
         ],
       },
       {
-        period: "2025 — 2026",
-        company: "Eleven Plus",
-        role: "Full-stack developer",
+        period: "2025 — now",
+        company: "Eleven Plus · Saudi Arabia",
+        role: "Head of Technology",
         points: [
-          "Led the rendering refactor of a Next.js app: JS bundle −60%, first paint −40%",
-          "Replaced canvas frame animation with tuned video: −85% requests, no jitter",
-          "Tuned PostgreSQL with composite indexes and query plans to cut p95 latency",
-          "Owned architecture decisions and code review across the team",
+          "Lead the technology department: architecture, delivery and code review",
+          "Tech lead of Auton Pro through launch: 4 apps, ZATCA, Odoo, on call",
+          "Rendering refactor of a Next.js app: JS bundle −60%, first paint −40%",
+          "Canvas frame animation replaced with tuned video: −85% requests, no jitter",
         ],
       },
       {
@@ -492,10 +492,16 @@ export const en: Dict = {
     educationTitle: "Education",
     education: [
       {
+        period: "— 2027",
+        school: "NUST MISIS, Moscow",
+        degree: "M.Sc. Data Science",
+        note: "Second master’s · graduated",
+      },
+      {
         period: "2024 — 2026",
         school: "RUDN University, Moscow",
         degree: "M.Sc. Data-Driven Management & Business Analysis",
-        note: "Graduated · thesis on unit economics of AI services",
+        note: "Graduated · engineering that speaks business",
       },
       {
         period: "2020 — 2024",
@@ -506,6 +512,8 @@ export const en: Dict = {
     ],
     languagesTitle: "Languages",
     languages: ["Arabic — native", "English — fluent (C1)", "Russian — fluent (B2+)"],
+    extrasTitle: "Honours & more",
+    extras: ["Top student in Sana’a, the capital, in the secondary-school exams", "Chess: 2400 bullet rating on Lichess"],
   },
   writing: {
     kicker: "Open source & writing",
@@ -603,7 +611,7 @@ export const en: Dict = {
     items: [
       {
         q: "You run a company. Do you still take projects?",
-        a: "Yes — a few a quarter, through Taher Studio, so each one gets senior attention and a team behind it. AI agents, platforms and technical leadership are where I add the most.",
+        a: "Yes — a few a quarter, through Etleq, so each one gets senior attention and a team behind it. AI agents, platforms and technical leadership are where I add the most.",
       },
       {
         q: "Can ToneTech answer calls for my business?",

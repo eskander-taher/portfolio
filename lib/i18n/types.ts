@@ -125,6 +125,8 @@ export type Dict = {
     education: { period: string; school: string; degree: string; note: string }[];
     languagesTitle: string;
     languages: string[];
+    extrasTitle: string;
+    extras: string[];
   };
   writing: {
     kicker: string;

@@ -10,18 +10,18 @@ export const ventures = [
     stats: ["110+", "$30k", "800k+"],
   },
   {
-    id: "studio",
-    name: "Taher Studio",
+    id: "etleq",
+    name: "Etleq",
     since: "2026",
-    url: "https://eskander-taher.dev",
-    stats: ["6", "12", "1st"],
+    url: "https://etleq.com",
+    stats: ["24", "30", "1st"],
   },
   {
     id: "servio",
     name: "Servio",
     since: "2027",
     url: "https://servio.eskander-taher.dev",
-    stats: ["3", "40k+", "2 wk"],
+    stats: ["3", "40k+", "2"],
   },
   {
     id: "twoclocks",

@@ -59,6 +59,17 @@ export function Experience({ t }: { t: Dict["experience"] }) {
                 ))}
               </ul>
             </Appear>
+            <Appear delay={0.2}>
+              <p className="font-mono text-[10px] tracking-[0.2em] text-white/35 uppercase">{t.extrasTitle}</p>
+              <ul className="mt-4 space-y-2 text-white/75">
+                {t.extras.map((x) => (
+                  <li key={x} className="flex gap-3">
+                    <span className="mt-2.5 size-1.5 shrink-0 rotate-45 bg-lime" />
+                    {x}
+                  </li>
+                ))}
+              </ul>
+            </Appear>
           </div>
         </div>
 
