@@ -29,9 +29,15 @@ function VoiceShot() {
             key={i}
             className="w-[3px] rounded-full bg-lime"
             style={{
-              height: `${18 + Math.abs(Math.sin(i * 0.55) * Math.cos(i * 0.21)) * 82}%`,
-              opacity: 0.35 + (i % 5) * 0.13,
-              animation: `wave ${0.7 + (i % 7) * 0.12}s ease-in-out ${i * -0.05}s infinite alternate`,
+              // Rounded so the server's HTML and the browser agree when hydrating.
+              height: `${(18 + Math.abs(Math.sin(i * 0.55) * Math.cos(i * 0.21)) * 82).toFixed(2)}%`,
+              opacity: +(0.35 + (i % 5) * 0.13).toFixed(2),
+              animationName: "wave",
+              animationDuration: `${(0.7 + (i % 7) * 0.12).toFixed(2)}s`,
+              animationTimingFunction: "ease-in-out",
+              animationDelay: `${(i * -0.05).toFixed(2)}s`,
+              animationIterationCount: "infinite",
+              animationDirection: "alternate",
             }}
           />
         ))}
