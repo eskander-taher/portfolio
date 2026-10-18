@@ -13,7 +13,7 @@ export function personJsonLd(lang: Lang) {
         "@id": id,
         name: site.name,
         alternateName: ["Эскандер Тахер", "إسكندر طاهر"],
-        jobTitle: "Full-stack & AI Engineer",
+        jobTitle: "Founder · Full-stack & AI Engineer",
         description: t.meta.description,
         url: site.url,
         email: `mailto:${site.email}`,

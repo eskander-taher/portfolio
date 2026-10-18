@@ -12,9 +12,12 @@ export type SectionId =
   | "top"
   | "services"
   | "work"
+  | "ventures"
   | "impact"
   | "lab"
+  | "skills"
   | "experience"
+  | "writing"
   | "why"
   | "process"
   | "faq"
@@ -22,6 +25,9 @@ export type SectionId =
 
 /** The words about one project; its name, links and stack live in lib/projects.ts. */
 export type ProjectText = { kind: string; summary: string; built: string[] };
+
+/** The words about one venture; its name, year, link and numbers live in lib/ventures.ts. */
+export type VentureText = { kind: string; role: string; status: string; summary: string; stats: string[]; points: string[] };
 
 /**
  * Every word on the page, per language. Headlines mark their heavy words with *stars*.
@@ -70,6 +76,14 @@ export type Dict = {
     moreTitle: string;
     more: string[];
   };
+  ventures: {
+    kicker: string;
+    title: string;
+    lead: string;
+    since: string;
+    visit: string;
+    items: Record<string, VentureText>;
+  };
   impact: {
     kicker: string;
     title: string;
@@ -90,6 +104,18 @@ export type Dict = {
     live: string;
     input: string;
   };
+  skills: {
+    kicker: string;
+    title: string;
+    lead: string;
+    /** Names for levels 1–4. */
+    levels: string[];
+    groups: Record<string, string>;
+    /** Translations of skill names; anything missing shows as written in lib/skills.ts. */
+    names: Record<string, string>;
+    certsTitle: string;
+    certs: string[];
+  };
   experience: {
     kicker: string;
     title: string;
@@ -99,6 +125,17 @@ export type Dict = {
     education: { period: string; school: string; degree: string; note: string }[];
     languagesTitle: string;
     languages: string[];
+  };
+  writing: {
+    kicker: string;
+    title: string;
+    lead: string;
+    openTitle: string;
+    open: { name: string; text: string; meta: string }[];
+    postsTitle: string;
+    posts: { title: string; where: string; year: string }[];
+    talksTitle: string;
+    talks: { title: string; event: string; year: string }[];
   };
   why: { kicker: string; title: string; items: string[] };
   process: {

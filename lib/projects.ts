@@ -1,21 +1,38 @@
 // The projects in the Work section, in order. Their words are in each language file
-// (work.items[id]); screenshots come from `pnpm shots`.
+// (work.items[id]); screenshots come from `pnpm shots`. Projects without a public page
+// (ToneTech, Servio, Sanad) are drawn in code instead, in components/sections/work.tsx.
 export const projects = [
+  {
+    id: "tonetech",
+    name: "ToneTech",
+    year: "2026—27",
+    url: "https://tonetech.eskander-taher.dev",
+    image: "/work/tonetech.jpg",
+    stack: ["NestJS", "PostgreSQL", "Realtime speech AI", "Asterisk / SIP", "WhatsApp API", "MCP", "Kubernetes"],
+  },
   {
     id: "autonpro",
     name: "Auton Pro",
-    year: "2025—26",
+    year: "2025—27",
     url: "https://autonpro.com",
     image: "/work/autonpro.jpg",
-    stack: ["NestJS", "MongoDB", "Expo", "React", "Next.js", "Zod"],
+    stack: ["NestJS", "MongoDB", "Expo", "React", "Socket.IO", "ZATCA", "Odoo"],
   },
   {
-    id: "voiceagent",
-    name: "VoiceAgent",
-    year: "2026",
-    url: "https://voiceagent.eskander-taher.dev",
-    image: "/work/voiceagent.jpg",
-    stack: ["Realtime speech AI", "Asterisk", "NestJS", "React", "TypeScript"],
+    id: "servio",
+    name: "Servio",
+    year: "2027",
+    url: "https://servio.eskander-taher.dev",
+    image: "/work/servio.jpg",
+    stack: ["NestJS", "PostgreSQL", "Expo", "Next.js", "Redis", "Paymob", "Turborepo"],
+  },
+  {
+    id: "sanad",
+    name: "Sanad",
+    year: "2027",
+    url: "https://sanad.eskander-taher.dev",
+    image: "/work/sanad.jpg",
+    stack: ["Python", "FastAPI", "pgvector", "Claude", "OCR", "Evals", "Next.js"],
   },
   {
     id: "elevenpls",
@@ -48,22 +65,6 @@ export const projects = [
     url: "https://arabic-dream.ru",
     image: "/work/arabicdream.jpg",
     stack: ["Next.js", "Express", "MongoDB", "CI webhooks"],
-  },
-  {
-    id: "alziyadimed",
-    name: "Al-Ziyadi Med",
-    year: "2025",
-    url: "https://alziyadimed.com",
-    image: "/work/alziyadimed.jpg",
-    stack: ["Next.js", "next-intl", "SEO"],
-  },
-  {
-    id: "amalalkhair",
-    name: "Amal Al Khair",
-    year: "2024—25",
-    url: "https://amalalkhair.com",
-    image: "/work/amalalkhair.jpg",
-    stack: ["Next.js", "Express", "MongoDB", "Admin"],
   },
 ] as const;
 

@@ -12,9 +12,12 @@ import { Hero } from "./sections/hero";
 import { Band } from "./sections/band";
 import { Services } from "./sections/services";
 import { Work } from "./sections/work";
+import { Ventures } from "./sections/ventures";
 import { Impact } from "./sections/impact";
 import { Lab } from "./sections/lab";
+import { Skills } from "./sections/skills";
 import { Experience } from "./sections/experience";
+import { Writing } from "./sections/writing";
 import { Why } from "./sections/why";
 import { Process } from "./sections/process";
 import { Interlude } from "./sections/interlude";
@@ -25,7 +28,7 @@ import type { Dict, Lang } from "@/lib/i18n";
 import { site } from "@/lib/site";
 
 // Every section the world reacts to, in page order.
-const WORLD_IDS = ["top", "services", "work", "impact", "lab", "experience", "why", "process", "interlude", "faq", "contact"];
+const WORLD_IDS = ["top", "services", "work", "ventures", "impact", "lab", "skills", "experience", "writing", "why", "process", "interlude", "faq", "contact"];
 
 /** The section crossing the middle of the screen. */
 function useActive(ids: string[]) {
@@ -55,7 +58,7 @@ export function Site({ lang, t, images }: { lang: Lang; t: Dict; images: Record<
 
   const items = useMemo<NavItem[]>(
     () =>
-      (["services", "work", "impact", "lab", "experience", "process", "contact"] as const).map((id) => ({
+      (["services", "work", "ventures", "lab", "skills", "experience", "contact"] as const).map((id) => ({
         id,
         label: t.nav[id],
       })),
@@ -114,9 +117,12 @@ export function Site({ lang, t, images }: { lang: Lang; t: Dict; images: Record<
         <Band words={t.stack} />
         <Services t={t.services} />
         <Work t={t.work} lang={lang} images={images} visit={t.ui.visit} />
+        <Ventures t={t.ventures} />
         <Impact t={t.impact} />
         <Lab t={t.lab} />
+        <Skills t={t.skills} />
         <Experience t={t.experience} />
+        <Writing t={t.writing} />
         <Why t={t.why} />
         <Process t={t.process} />
         <Interlude t={t.interlude} />
