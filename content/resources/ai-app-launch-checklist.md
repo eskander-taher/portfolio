@@ -1,44 +1,44 @@
 ---
-title: "قائمة فحص: ما الذي ينقص تطبيقك المبني بالذكاء الاصطناعي قبل الإطلاق"
-description: "الذكاء الاصطناعي يعطيك الديمو. هذه ١٥ نقطة تفصل الديمو عن تطبيق حقيقي يتحمّل مستخدمين حقيقيين."
+title: "Checklist: what your AI-built app is missing before launch"
+description: "AI gives you the demo. These 15 checks are the gap between a demo and an app that survives real users."
 date: 2026-12-01
-lang: ar
+lang: en
 tags: [launch, checklist, security]
-keyword: فاحص
+keyword: SAFE
 draft: true
 ---
 
-الكود الذي يكتبه الذكاء الاصطناعي يعمل على جهازك. السؤال: هل يعمل عندما يدخله ٥٠ مستخدمًا، أو شخص يحاول كسره؟
-مرّ على هذه القائمة قبل أن تنشر الرابط. علّم كل نقطة أنهيتها.
+The code your AI wrote works on your laptop. The question is: does it work when 50 users show up, or one person tries to break it?
+Go through this list before you share the link. Tick each item when it's done.
 
-## الأمان
+## Security
 
-- [ ] لا توجد أي مفاتيح API داخل كود الواجهة (ابحث عن `sk-` و `key` في مجلد الواجهة)
-- [ ] ملف `.env` موجود في `.gitignore` ولم يُرفع أبدًا إلى GitHub
-- [ ] كل مسار في الخادم يتحقق من هوية المستخدم، وليس الواجهة فقط
-- [ ] المستخدم لا يستطيع قراءة بيانات مستخدم آخر بتغيير رقم في الرابط
-- [ ] كلمات المرور مخزّنة مشفّرة (hash)، وليست نصًا عاديًا
+- [ ] No API keys anywhere in the frontend code (search the client folder for `sk-` and `key`)
+- [ ] `.env` is in `.gitignore` and was never pushed to GitHub
+- [ ] Every server route checks who the user is, not just the UI
+- [ ] A user can't read another user's data by changing a number in the URL
+- [ ] Passwords are stored hashed, never as plain text
 
-## البيانات
+## Data
 
-- [ ] عندك نسخة احتياطية تلقائية لقاعدة البيانات، وجرّبت استرجاعها مرة واحدة على الأقل
-- [ ] كل مدخلات المستخدم يتم التحقق منها في الخادم (الطول، النوع، القيم المسموحة)
-- [ ] حذف الحساب يحذف بيانات المستخدم فعلًا
+- [ ] Your database has automatic backups, and you've restored one at least once
+- [ ] Every user input is validated on the server (length, type, allowed values)
+- [ ] Deleting an account actually deletes the user's data
 
-## عندما يكبر العدد
+## When it grows
 
-- [ ] على كل نقطة مكلفة (رسائل SMS، استدعاءات الذكاء الاصطناعي) حدّ للطلبات (rate limit)
-- [ ] وضعت سقفًا للصرف الشهري في لوحة مزوّد الذكاء الاصطناعي
-- [ ] الصفحات الثقيلة لا تجلب كل الصفوف من قاعدة البيانات مرة واحدة
+- [ ] Every expensive endpoint (SMS, AI calls) has a rate limit
+- [ ] You set a monthly spend cap in your AI provider's dashboard
+- [ ] Heavy pages don't load every row from the database at once
 
-## عندما يتعطّل شيء
+## When something breaks
 
-- [ ] الأخطاء تصلك أنت (سجلّ أو تنبيه)، وليس فقط تظهر للمستخدم
-- [ ] رسالة الخطأ للمستخدم واضحة ولا تكشف تفاصيل الخادم
-- [ ] تعرف كيف ترجع إلى النسخة السابقة خلال دقائق
+- [ ] Errors reach you (logs or alerts), not just the user's screen
+- [ ] Error messages are clear to the user and don't leak server details
+- [ ] You know how to roll back to the previous version in minutes
 
-## قبل النشر
+## Before you ship
 
-- [ ] جرّبت التطبيق من هاتف حقيقي وعلى إنترنت بطيء
+- [ ] You tested the app on a real phone, on a slow connection
 
-> إذا لم تستطع تعليم نقطة، اسأل الذكاء الاصطناعي عنها تحديدًا. لا تطلب منه «راجع الكود»، بل اطلب منه أن يثبت لك أن هذه النقطة محققة.
+> Can't tick an item? Ask your AI about that item specifically. Don't ask it to "review the code": ask it to prove the item is done.

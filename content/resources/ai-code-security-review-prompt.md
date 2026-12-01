@@ -1,37 +1,37 @@
 ---
-title: "برومبت: اجعل الذكاء الاصطناعي يهاجم كوده بنفسه"
-description: "برومبت جاهز للنسخ يحوّل المساعد من كاتب كود إلى مراجع أمان، مع أوامر سريعة للتأكد من أن أسرارك لم تتسرّب."
+title: "Prompt: make your AI attack its own code"
+description: "A copy-paste prompt that turns your assistant from code writer into security reviewer, plus quick commands to check your secrets didn't leak."
 date: 2026-11-30
-lang: ar
+lang: en
 tags: [prompt, security]
 draft: true
 ---
 
-عندما تطلب «راجع الكود»، يجيبك المساعد غالبًا بأن كل شيء ممتاز. الحل أن تعطيه دورًا مختلفًا: مهاجم يبحث عن ثغرة.
+Ask your assistant to "review the code" and it will usually tell you everything looks great. The fix is to give it a different role: an attacker looking for a way in.
 
-## البرومبت
+## The prompt
 
-انسخه كما هو، والصقه في نفس المحادثة التي بنيت فيها التطبيق:
+Copy it as is and paste it into the same chat where you built the app:
 
 ```prompt
-أنت الآن مختبر اختراق، ولست من كتب هذا الكود. مهمتك أن تجد طرقًا لكسر التطبيق.
-افحص المشروع كاملًا وأعطني قائمة مرتبة من الأخطر إلى الأقل، لكل ثغرة:
-١. الملف والسطر
-٢. كيف سيستغلها مهاجم حقيقي، خطوة بخطوة
-٣. الإصلاح بأقل تغيير ممكن
-ركّز على: المفاتيح المكشوفة، المسارات التي لا تتحقق من المستخدم، قراءة بيانات مستخدم آخر، المدخلات غير المفحوصة، والنقاط المكلفة بلا حدّ للطلبات.
-لا تقل إن الكود آمن إلا إذا أثبتّ ذلك لكل نقطة.
+You are now a penetration tester, not the author of this code. Your job is to find ways to break this app.
+Scan the whole project and give me a list ranked from most to least dangerous. For each vulnerability:
+1. The file and line
+2. How a real attacker would exploit it, step by step
+3. The smallest possible fix
+Focus on: exposed keys, routes that don't check the user, reading another user's data, unvalidated input, and expensive endpoints with no rate limit.
+Don't say the code is safe unless you've proven it for every point.
 ```
 
-## تأكد بنفسك: هل تسرّب سرّ إلى GitHub؟
+## Check it yourself: did a secret leak to GitHub?
 
-شغّل هذا داخل مجلد المشروع. أي نتيجة تظهر تعني أن عليك تغيير ذلك المفتاح فورًا:
+Run this inside the project folder. Any output means you must rotate that key now:
 
 ```bash
 git log -p --all | grep -nE "(sk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|api[_-]?key\s*[:=])" | head -20
 git ls-files | grep -E "^\.env"
 ```
 
-## بعد الإصلاح
+## After the fix
 
-اطلب منه أن يكتب اختبارًا واحدًا لكل ثغرة أصلحها، حتى لا تعود في التعديل القادم. ثم أعد تشغيل البرومبت: الجولة الثانية تجد عادةً ما فاتته الأولى.
+Ask it to write one test for each vulnerability it fixed, so it doesn't come back with the next edit. Then run the prompt again: the second round usually finds what the first one missed.
