@@ -12,6 +12,7 @@ export const site = {
   socials: {
     github: "https://github.com/eskander-taher",
     linkedin: "https://www.linkedin.com/in/eskander-taher",
+    instagram: "https://www.instagram.com/eskander_taher",
   },
 };
 
@@ -25,3 +26,6 @@ export function whatsappLink(text?: string) {
 export function mailtoLink(subject: string, body: string) {
   return `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
+
+/** The free-resources pages: /<lang>/community and /<lang>/community/<slug>. */
+export const communityPath = (lang: string, slug?: string) => `/${lang}/community${slug ? `/${slug}` : ""}`;

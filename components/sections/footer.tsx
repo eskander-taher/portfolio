@@ -45,9 +45,15 @@ export function Footer({ t, items }: { t: Dict; items: NavItem[] }) {
           <ul className="grid grid-cols-2 gap-3 text-sm">
             {items.map((i) => (
               <li key={i.id}>
-                <button type="button" onClick={() => goTo(i.id)} className="cursor-pointer text-white/55 transition-colors hover:text-lime">
-                  {i.label}
-                </button>
+                {i.href ? (
+                  <a href={i.href} className="text-white/55 transition-colors hover:text-lime">
+                    {i.label}
+                  </a>
+                ) : (
+                  <button type="button" onClick={() => goTo(i.id)} className="cursor-pointer text-white/55 transition-colors hover:text-lime">
+                    {i.label}
+                  </button>
+                )}
               </li>
             ))}
           </ul>

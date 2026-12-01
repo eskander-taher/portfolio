@@ -26,7 +26,7 @@ import { Faq } from "./sections/faq";
 import { Contact } from "./sections/contact";
 import { Footer } from "./sections/footer";
 import type { Dict, Lang } from "@/lib/i18n";
-import { site } from "@/lib/site";
+import { communityPath, site } from "@/lib/site";
 import { playLaunch, playSuccess, setScoreSection } from "@/lib/sound";
 
 // Every section the world reacts to, in page order.
@@ -60,11 +60,14 @@ export function Site({ lang, t, images }: { lang: Lang; t: Dict; images: Record<
 
   const items = useMemo<NavItem[]>(
     () =>
-      (["services", "work", "ventures", "lab", "skills", "experience", "contact"] as const).map((id) => ({
-        id,
-        label: t.nav[id],
-      })),
-    [t],
+      [
+        ...(["services", "work", "ventures", "lab", "skills", "experience", "contact"] as const).map((id) => ({
+          id,
+          label: t.nav[id],
+        })),
+        { id: "community", label: t.nav.community, href: communityPath(lang) },
+      ],
+    [t, lang],
   );
   const active = useActive(WORLD_IDS);
 

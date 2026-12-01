@@ -9,7 +9,8 @@ import { langName, langPath, langShort, languages, type Dict, type Lang } from "
 import { site, telegramLink } from "@/lib/site";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
-export type NavItem = { id: string; label: string };
+/** A section of the home page, or (with href) a page of its own. */
+export type NavItem = { id: string; label: string; href?: string };
 
 /** The other languages, as real links so crawlers follow them. */
 function LangSwitch({ lang, label }: { lang: Lang; label: string }) {
@@ -172,6 +173,11 @@ export function Header({
                 const on = i.id === active;
                 return (
                   <li key={i.id}>
+                    {i.href ? (
+                      <a href={i.href} className="relative block rounded-full px-4 py-2 text-[13px] text-white/60 transition-colors hover:text-white">
+                        {i.label}
+                      </a>
+                    ) : (
                     <button
                       type="button"
                       onClick={() => go(i.id)}
@@ -187,6 +193,7 @@ export function Header({
                       )}
                       <span className="relative">{i.label}</span>
                     </button>
+                    )}
                   </li>
                 );
               })}
@@ -241,7 +248,7 @@ export function Header({
                   <li key={i.id} className="overflow-hidden border-b border-white/10">
                     <motion.button
                       type="button"
-                      onClick={() => go(i.id)}
+                      onClick={() => (i.href ? window.location.assign(i.href) : go(i.id))}
                       initial={{ y: "100%" }}
                       animate={{ y: "0%" }}
                       transition={{ delay: 0.15 + n * 0.04, duration: 0.8, ease: EASE }}

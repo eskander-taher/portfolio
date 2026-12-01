@@ -66,7 +66,7 @@ export function Palette({
         id: `go-${i.id}`,
         group: p.sections,
         label: i.label,
-        run: () => goTo(i.id),
+        run: () => (i.href ? window.location.assign(i.href) : goTo(i.id)),
       })),
       { id: "copy", group: p.actions, label: p.copyEmail, hint: site.email, run: onCopy },
       { id: "tg", group: p.actions, label: p.telegram, hint: `@${site.telegram}`, run: ext(telegramLink()) },

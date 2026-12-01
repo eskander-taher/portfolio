@@ -34,7 +34,7 @@ export type VentureText = { kind: string; role: string; status: string; summary:
  */
 export type Dict = {
   meta: { title: string; description: string };
-  nav: Record<Exclude<SectionId, "top">, string> & { home: string; menu: string; close: string };
+  nav: Record<Exclude<SectionId, "top">, string> & { home: string; menu: string; close: string; community: string };
   ui: {
     hire: string;
     available: string;
@@ -173,6 +173,23 @@ export type Dict = {
     roleText: string;
   };
   footer: { tagline: string; rights: string; top: string; madeWith: string };
+  /** The free-resources pages (/[lang]/community). */
+  community: {
+    title: string;
+    lead: string;
+    metaTitle: string;
+    metaDescription: string;
+    all: string;
+    empty: string;
+    back: string;
+    fromReel: string;
+    follow: string;
+    followCta: string;
+    copy: string;
+    copied: string;
+    sample: string;
+    free: string;
+  };
   palette: {
     placeholder: string;
     sections: string;
