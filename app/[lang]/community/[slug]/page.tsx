@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { dictionaries, isLang, languages } from "@/lib/i18n";
 import { allResources, communityPath, dateLabel, getResource } from "@/lib/resources";
 import { site } from "@/lib/site";
-import { Shell } from "@/components/community/shell";
+import { Handle, Shell } from "@/components/community/shell";
 import { Prose } from "@/components/community/prose";
 
 type Params = { params: Promise<{ lang: string; slug: string }> };
@@ -35,6 +35,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       authors: [site.name],
       tags: r.tags,
       locale: { en: "en_US", ru: "ru_RU", ar: "ar_SA" }[r.lang],
+      // The community share card (app/[lang]/community/opengraph-image.tsx); file images don't reach child routes.
+      images: [{ url: `${communityPath(r.lang)}/opengraph-image`, width: 1200, height: 630, alt: r.title }],
     },
     twitter: { card: "summary_large_image", title: r.title, description: r.description },
   };
@@ -81,7 +83,7 @@ export default async function ResourcePage({ params }: Params) {
             <time dateTime={r.date}>{dateLabel(lang, r.date)}</time>
             {r.tags.map((tag) => (
               <span key={tag} className="chip !py-0.5">
-                #{tag}
+                <bdi dir="ltr">#{tag}</bdi>
               </span>
             ))}
           </div>
@@ -105,7 +107,7 @@ export default async function ResourcePage({ params }: Params) {
         <aside className="panel mt-16 flex flex-col gap-5 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
           <p className="leading-relaxed text-white/70">{c.follow}</p>
           <a href={site.socials.instagram} target="_blank" rel="noopener noreferrer" className="btn-lime self-start !h-12 sm:shrink-0 sm:self-auto">
-            <span>{c.followCta}</span>
+            <Handle text={c.followCta} />
           </a>
         </aside>
       </div>

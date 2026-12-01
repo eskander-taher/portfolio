@@ -42,7 +42,7 @@ export function ResourceList({
                     aria-pressed={on}
                     className={`h-9 cursor-pointer rounded-full border px-4 text-[13px] whitespace-nowrap transition-colors ${on ? "border-lime bg-lime text-ink-950" : "border-white/10 text-white/65 hover:border-lime/50 hover:text-lime"}`}
                   >
-                    {t ? `#${t}` : labels.all}
+                    {t ? <bdi dir="ltr">#{t}</bdi> : labels.all}
                   </button>
                 </li>
               );
@@ -74,7 +74,7 @@ export function ResourceList({
               <div className="mt-auto flex flex-wrap items-center gap-2 pt-6">
                 {r.tags.map((t) => (
                   <span key={t} className="chip">
-                    #{t}
+                    <bdi dir="ltr">#{t}</bdi>
                   </span>
                 ))}
                 {r.reel && (

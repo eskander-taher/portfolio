@@ -1,6 +1,23 @@
 import { emphasis, langPath, langShort, languages, type Dict, type Lang } from "@/lib/i18n";
 import { communityPath, site } from "@/lib/site";
 
+/** "Follow @handle" with the handle isolated, so it reads right inside Arabic. */
+export function Handle({ text }: { text: string }) {
+  return (
+    <span>
+      {text.split(/(@\S+)/).map((part, i) =>
+        part.startsWith("@") ? (
+          <bdi key={i} dir="ltr">
+            {part}
+          </bdi>
+        ) : (
+          part
+        ),
+      )}
+    </span>
+  );
+}
+
 /** A headline with its *starred* words in lime, like the home page. */
 export function Title({ text, className = "" }: { text: string; className?: string }) {
   return (
@@ -76,7 +93,7 @@ export function Shell({
         <div className="wrap flex flex-col gap-5 py-10 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-md text-white/55">{t.community.follow}</p>
           <a href={site.socials.instagram} target="_blank" rel="noopener noreferrer" className="btn-lime self-start !h-12 sm:self-auto">
-            <span>{t.community.followCta}</span>
+            <Handle text={t.community.followCta} />
             <span aria-hidden="true" className="rtl:-scale-x-100">
               ↗
             </span>

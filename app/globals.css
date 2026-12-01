@@ -336,6 +336,7 @@ html.lenis body {
   border-radius: 0.4em;
   background: rgb(255 255 255 / 0.07);
   color: var(--color-lime-soft);
+  direction: ltr;
   unicode-bidi: isolate;
 }
 .res-code {
