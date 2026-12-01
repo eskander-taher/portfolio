@@ -4,7 +4,7 @@ description: "Two copy-paste prompts (a finder and a doubter) and the 5 checks t
 date: 2026-12-01
 lang: en
 tags: [prompt, security, checklist, launch]
-keyword: AUDIT
+keyword: "فحص"
 draft: false
 ---
 
