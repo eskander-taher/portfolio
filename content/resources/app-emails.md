@@ -1,65 +1,67 @@
 ---
-title: "App emails: the 9 your app needs, and the 2 settings that make them arrive"
-description: "A free Claude skill that writes your app's 9 transactional emails (account, money, security) in your voice, and checks SPF and DKIM so Gmail delivers them."
+title: "إيميلات تطبيقك: التسعة اللي لازم تكون عندك، والإعدادين اللي يخلونها توصل"
+description: "سكيل مجاني لـ Claude يكتب لك الإيميلات التسعة اللي يحتاجها أي تطبيق حقيقي (الحساب، الفلوس، الأمان)، ويفحص لك SPF و DKIM عشان Gmail ما يرميها في السبام."
 date: 2026-12-02
-lang: en
+lang: ar
 tags: [email, launch, skill]
 keyword: إيميل
 ---
 
-**Download the skill:** [SKILL.md](/resources/app-emails/SKILL.md). Put it in `~/.claude/skills/app-emails/` (Claude Code),
-or paste it into any AI chat.
+## حمّل السكيل
 
-## How to use
-Put this folder in `~/.claude/skills/app-emails/` (Claude Code) or paste this file into any AI chat, then say:
-"Write my app emails. App: <name>, what it does: <one line>, sender: <you@yourdomain>, tone: <friendly / formal>,
-languages: <en, ar, …>, email provider: <Resend / Postmark / SES / SendGrid / other>."
+**[SKILL.md ← تحميل](/resources/app-emails/SKILL.md)**
 
-## Step 1: ask before writing (once)
-Ask for anything missing from: app name, one-line description, sender address and reply-to, support contact, brand tone,
-languages, the email provider, and the app's real links (sign-in, billing, settings). Never invent a link or a policy.
+السكيل مكتوب بالإنجليزي لأن Claude يمشي على التعليمات الإنجليزية بدقة أكبر، **بس يرد عليك بلغتك**: اكتب له بالعربي ويكتب لك الإيميلات بالعربي.
 
-## Step 2: write the 9 emails
-For each one give: **subject** (under 50 characters), **preview text** (under 90), **HTML body** (simple, one column,
-one button), **plain-text body**, and the **variables** it needs (`{{name}}`, `{{link}}`, `{{expires_in}}` …).
+## كيف تستخدمه (دقيقة وحدة)
 
-**Open the door**
-1. **Confirm your email**: one button, the link expiry stated, "didn't sign up? ignore this email".
-2. **Reset your password**: the link expires (say when), it works once, "didn't ask? your password is unchanged".
-3. **Welcome**: the one next step that gets the user to value; no feature tour.
+1. **Claude Code:** حط الملف في المجلد `~/.claude/skills/app-emails/`
+2. **أو أي محادثة AI** (Claude، ChatGPT…): الصق محتوى الملف في أول رسالة.
+3. بعدها اكتب له:
 
-**Bring the money**
-4. **Receipt / invoice**: amount, date, what was bought, payment method (last 4 digits only), a link to billing.
-5. **Payment failed**: what failed, when access stops if nothing changes, one button to update the card. No blame.
-6. **Renewal reminder**: sent before the renewal date, with the amount and a one-click way to cancel or change the plan.
-
-**Protect the account**
-7. **New sign-in**: device, approximate place, time; "not you? secure your account" button.
-8. **Password changed**: when, and what to do if it wasn't them.
-9. **Account deleted**: what was deleted, what is kept and why (e.g. invoices for tax law), how long before it's final.
-
-Rules for all 9:
-- Transactional means no marketing inside: no newsletter blocks, no upsell banners.
-- Never put a password, a full card number or a secret token in an email body.
-- Every link goes to your own domain, over HTTPS.
-- Same sender for all account and security emails, so users learn to trust it.
-
-## Step 3: check the domain (this is why emails land in spam)
-Since February 2024 Gmail requires every sender to authenticate with SPF or DKIM, and senders of 5,000+ emails a day
-to Gmail to have SPF, DKIM and DMARC (Google's "Email sender guidelines"). Check yours:
-
-```bash
-dig +short TXT yourdomain.com | grep -i spf            # SPF: one record, includes your provider
-dig +short TXT <selector>._domainkey.yourdomain.com      # DKIM: the selector your provider gives you
-dig +short TXT _dmarc.yourdomain.com                     # DMARC: start with p=none, then quarantine
+```prompt
+اكتب إيميلات تطبيقي.
+التطبيق: <الاسم>، وش يسوي: <سطر واحد>
+المرسل: <you@yourdomain.com>
+الأسلوب: ودّي / رسمي
+اللغات: العربي والإنجليزي
+مزوّد الإيميل: Resend / Postmark / SES / SendGrid / غيره
 ```
 
-- **SPF**: one TXT record on the root, e.g. `v=spf1 include:<your provider> ~all`. Only one SPF record per domain.
-- **DKIM**: the CNAME/TXT records your provider shows in its dashboard ("verify domain").
-- **DMARC**: `v=DMARC1; p=none; rua=mailto:dmarc@yourdomain.com` to start; move to `p=quarantine` once reports are clean.
-- Send from a subdomain (e.g. `mail.yourdomain.com`) if you also send marketing, so one can't hurt the other.
+## الإيميلات التسعة
 
-Then send one of each email to a Gmail address and open "Show original": SPF, DKIM and DMARC should all say PASS.
+**ثلاث تفتح الباب**
+- تأكيد الإيميل
+- استرجاع كلمة السر
+- الترحيب
 
-## Step 4: hand-off
-Give the user: the 9 templates in their provider's format (or as files), the DNS records to add, and the 3 checks above.
+**ثلاث تجيب الفلوس**
+- الفاتورة
+- الدفع اللي فشل
+- تذكير قبل التجديد
+
+**وثلاث تحمي الحساب**
+- دخول من جهاز جديد
+- تغيير كلمة السر
+- حذف الحساب
+
+لكل إيميل يعطيك: العنوان، النص اللي يظهر قبل الفتح، نسخة HTML، نسخة نص عادي، والمتغيرات اللي يحتاجها.
+
+## ليش إيميلاتك ممكن ما توصل
+
+من فبراير ٢٠٢٤، Gmail يطلب من كل مرسل **SPF أو DKIM** على الدومين، واللي يرسل أكثر من ٥٠٠٠ إيميل يوميًا لـ Gmail لازم عنده **SPF و DKIM و DMARC** ([إرشادات Google للمرسلين](https://support.google.com/mail/answer/81126)).
+بدونها… إيميلاتك ممكن تروح للسبام أو ترجع.
+
+افحص دومينك بنفسك:
+
+```bash
+dig +short TXT yourdomain.com | grep -i spf
+dig +short TXT <selector>._domainkey.yourdomain.com
+dig +short TXT _dmarc.yourdomain.com
+```
+
+- **SPF:** سجل TXT واحد على الدومين، فيه مزوّد الإيميل حقك.
+- **DKIM:** السجلات اللي يعطيك إياها المزوّد في صفحة «Verify domain».
+- **DMARC:** ابدأ بـ `p=none`، وبعدين ارفعه لـ `quarantine`.
+
+بعدها أرسل إيميل لحساب Gmail، وافتح «Show original»: لازم SPF و DKIM و DMARC كلها **PASS**.

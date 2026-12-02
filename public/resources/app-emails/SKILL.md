@@ -12,6 +12,10 @@ Put this folder in `~/.claude/skills/app-emails/` (Claude Code) or paste this fi
 "Write my app emails. App: <name>, what it does: <one line>, sender: <you@yourdomain>, tone: <friendly / formal>,
 languages: <en, ar, …>, email provider: <Resend / Postmark / SES / SendGrid / other>."
 
+## Language
+Answer in the language the user writes in. Write the emails in the languages the user lists; when the app is Arabic,
+write them in Arabic (right-to-left HTML: `dir="rtl"`, `lang="ar"`), keeping technical terms (SPF, DKIM, DMARC) in English.
+
 ## Step 1: ask before writing (once)
 Ask for anything missing from: app name, one-line description, sender address and reply-to, support contact, brand tone,
 languages, the email provider, and the app's real links (sign-in, billing, settings). Never invent a link or a policy.
