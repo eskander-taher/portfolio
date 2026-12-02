@@ -5,6 +5,7 @@ import { allResources, communityPath, dateLabel, getResource } from "@/lib/resou
 import { site } from "@/lib/site";
 import { Handle, Shell } from "@/components/community/shell";
 import { Prose } from "@/components/community/prose";
+import { Gate } from "@/components/community/gate";
 
 type Params = { params: Promise<{ lang: string; slug: string }> };
 
@@ -100,7 +101,11 @@ export default async function ResourcePage({ params }: Params) {
           )}
 
           <div className="mt-10 border-t border-white/10 pt-10">
-            <Prose html={r.html} copy={c.copy} copied={c.copied} />
+            {r.gate ? (
+              <Gate slug={r.slug} lang={r.lang} contact={`/${lang === "en" ? "" : lang}#contact`}>
+                <Prose html={r.html} copy={c.copy} copied={c.copied} />
+              </Gate>
+            ) : <Prose html={r.html} copy={c.copy} copied={c.copied} />}
           </div>
         </article>
 

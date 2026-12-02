@@ -24,6 +24,8 @@ export type Resource = {
   keyword?: string;
   /** Samples and unfinished ones: hidden from the list and sitemap on production, page noindexed. */
   draft: boolean;
+  /** `gate: email`: the body opens after the reader leaves an email (saved by /api/subscribe). */
+  gate: boolean;
   html: string;
 };
 
@@ -98,6 +100,7 @@ function load(file: string): Resource {
     reel,
     keyword: str("keyword", false),
     draft: data.draft === true,
+    gate: data.gate === "email",
     html: marked.parse(content, { async: false }),
   };
 }
