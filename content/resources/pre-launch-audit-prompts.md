@@ -5,7 +5,7 @@ date: 2026-12-01
 lang: en
 tags: [prompt, security, checklist, launch]
 keyword: "فحص"
-draft: false
+draft: true
 ---
 
 Your AI builds what you ask for. Ask for "an app that works" and you get one that works for everyone, strangers included.

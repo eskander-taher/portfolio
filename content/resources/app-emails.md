@@ -5,7 +5,6 @@ date: 2026-12-02
 lang: en
 tags: [email, launch, skill]
 keyword: إيميل
-gate: email
 ---
 
 **Download the skill:** [SKILL.md](/resources/app-emails/SKILL.md). Put it in `~/.claude/skills/app-emails/` (Claude Code),
